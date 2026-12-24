@@ -1,4 +1,4 @@
-import { percentOf, type Paise } from "./money.js";
+import { percentOf, type Paise } from "./money";
 
 /** GST state codes (first two digits of a GSTIN). */
 export const GST_STATES: Record<string, string> = {

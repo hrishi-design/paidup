@@ -11,3 +11,5 @@ supabase/.branches/
 .DS_Store
 .vercel
 *.tsbuildinfo
+.claude/
+next-env.d.ts

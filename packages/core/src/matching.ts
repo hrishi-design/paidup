@@ -1,4 +1,4 @@
-import { percentOf, type Paise } from "./money.js";
+import { percentOf, type Paise } from "./money";
 
 /**
  * Match a bank credit to open invoices.

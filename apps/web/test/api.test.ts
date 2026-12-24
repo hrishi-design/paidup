@@ -6,13 +6,16 @@
 import { readFileSync } from "node:fs";
 import { connect } from "node:net";
 import { createClient } from "@supabase/supabase-js";
-import { beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { app } from "../server/app";
 
 const root = new URL("../../../", import.meta.url);
 const fixture = (p: string) => readFileSync(new URL(p, root), "utf8");
 
 let token = "";
+let demoToken = "";
+let realToken = ""; // a throwaway, non-demo user created for these tests
+let realUserId = "";
 
 /** Is the SMTP server from apps/web/.env.local accepting connections? */
 function smtpReachable(): Promise<boolean> {
@@ -42,7 +45,24 @@ beforeAll(async () => {
   const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, { auth: { persistSession: false } });
   const { data, error } = await sb.auth.signInWithPassword({ email: "demo@paidup.example", password: "paidup-demo-2026" });
   if (error) throw new Error(`Demo sign-in failed. Did you run supabase db reset? ${error.message}`);
-  token = data.session!.access_token;
+  token = demoToken = data.session!.access_token;
+
+  // The demo login can't create real businesses, so tests of a real business use their own user.
+  const admin = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, { auth: { persistSession: false } });
+  const email = `test-${Date.now()}@paidup.example`;
+  const password = `pw-${crypto.randomUUID()}`;
+  const created = await admin.auth.admin.createUser({ email, password, email_confirm: true });
+  if (created.error) throw created.error;
+  realUserId = created.data.user.id;
+  const real = await sb.auth.signInWithPassword({ email, password });
+  if (real.error) throw real.error;
+  realToken = real.data.session!.access_token;
+});
+
+afterAll(async () => {
+  if (!realUserId) return;
+  const admin = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, { auth: { persistSession: false } });
+  await admin.auth.admin.deleteUser(realUserId).catch(() => undefined);
 });
 
 describe("basics and auth", () => {
@@ -219,9 +239,27 @@ describe("bank statement matching (demo org)", () => {
   });
 });
 
+describe("the public demo login is contained", () => {
+  it("cannot create a business, through the API or directly in the database", async () => {
+    const r = await call("POST", "/orgs", { auth: demoToken, body: { name: "Spam Co" } });
+    expect(r.status).toBe(403);
+    const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, {
+      auth: { persistSession: false }, global: { headers: { Authorization: `Bearer ${demoToken}` } },
+    });
+    const direct = await sb.rpc("create_organization", { p_name: "Spam Co", p_state_code: null, p_gstin: null });
+    expect(direct.error?.message).toContain("demo account cannot create");
+  });
+
+  it("cannot invite people", async () => {
+    const r = await call("POST", "/members", { auth: demoToken, body: { email: "someone@example.com" } });
+    expect(r.status).toBe(403);
+  });
+});
+
 describe("a real (non-demo) organisation", () => {
   let customerId = "";
   let invoiceId = "";
+  beforeAll(() => { token = realToken; });
 
   it("creates an organisation and configures it", async () => {
     const r = await call("POST", "/orgs", { body: { name: "Test Traders", state_code: "27" } });

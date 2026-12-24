@@ -1,5 +1,5 @@
-import { addDays, daysBetween, type ISODate } from "./dates.js";
-import type { Paise } from "./money.js";
+import { addDays, daysBetween, type ISODate } from "./dates";
+import type { Paise } from "./money";
 
 /**
  * Cash forecast and customer payment behaviour, learned from each customer's

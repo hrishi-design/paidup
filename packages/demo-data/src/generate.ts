@@ -325,7 +325,7 @@ insert into public.org_members (org_id, user_id, role) values ('${DEMO_ORG_ID}',
 
 sql.push(`-- ── customers
 insert into public.customers (id, org_id, name, gstin, state_code, contact_name, email, phone, whatsapp, city, payment_terms_days, notes) values
-${values(customers.map((c) => `('${c.id}', '${DEMO_ORG_ID}', ${q(c.name)}, '${c.gstin}', '${c.state}', ${q(c.contact)}, ${q(c.email)}, ${q(c.phone)}, ${q(c.whatsapp)}, ${q(c.city)}, ${c.termsDays}, ${q(`Demo persona: ${c.persona.replace("_", " ")}`)})`))}`);
+${values(customers.map((c) => `('${c.id}', '${DEMO_ORG_ID}', ${q(c.name)}, '${c.gstin}', '${c.state}', ${q(c.contact)}, ${q(c.email)}, ${q(c.phone)}, ${q(c.whatsapp)}, ${q(c.city)}, ${c.termsDays}, null)`))}`);
 
 sql.push(`-- ── invoices
 insert into public.invoices (id, org_id, customer_id, invoice_number, issue_date, due_date, taxable_paise, cgst_paise, sgst_paise, igst_paise, total_paise, source, notes, created_at) values

@@ -7,6 +7,7 @@ import { env } from "../env";
 import { rewriteReminder } from "../services/ai";
 import { sendEmail } from "../services/email";
 import { ctxOf, getOrg, jsonBody, page } from "../util";
+import { isDemoUser } from "../demo";
 
 export const reminders = new Hono<Env>();
 reminders.use("/reminders", requireOrg);
@@ -109,7 +110,7 @@ async function approveAndSend(ctx: Ctx, id: string) {
     await ctx.db.from("reminders").update({ status: "failed", error: "No recipient" }).eq("id", r.id).eq("org_id", ctx.orgId);
     return { id: r.id, status: "failed", error: "No recipient" };
   }
-  if (org.is_demo) {
+  if (org.is_demo || isDemoUser(ctx.userId)) {
     await ctx.db.from("reminders").update({ ...approval, status: "sent", sent_at: now, error: null }).eq("id", r.id).eq("org_id", ctx.orgId);
     return { id: r.id, status: "sent", demo: true, note: "Demo mode: nothing was actually sent." };
   }

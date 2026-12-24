@@ -1,5 +1,5 @@
-import { daysBetween, type ISODate } from "./dates.js";
-import type { Paise } from "./money.js";
+import { daysBetween, type ISODate } from "./dates";
+import type { Paise } from "./money";
 
 export type AgeingBucket = "current" | "1-30" | "31-60" | "61-90" | "90+";
 export const AGEING_BUCKETS: AgeingBucket[] = ["current", "1-30", "31-60", "61-90", "90+"];

@@ -1,5 +1,5 @@
-import { addDays, daysBetween, formatIndianDate, type ISODate } from "./dates.js";
-import { formatINR, type Paise } from "./money.js";
+import { addDays, daysBetween, formatIndianDate, type ISODate } from "./dates";
+import { formatINR, type Paise } from "./money";
 
 export type Tone = "friendly" | "firm" | "final";
 export type Channel = "email" | "whatsapp";

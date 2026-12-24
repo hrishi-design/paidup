@@ -5,6 +5,7 @@ import { requireOrg, requireUser, type Env } from "../context";
 import { ApiError, badRequest, dbError, must, parse } from "../errors";
 import { serviceClient } from "../supabase";
 import { ctxOf, getOrg, jsonBody } from "../util";
+import { isDemoUser } from "../demo";
 
 export const account = new Hono<Env>();
 
@@ -21,6 +22,7 @@ account.get("/me", requireUser, async (c) => {
 
 // ── Create an organisation (the caller becomes its owner)
 account.post("/orgs", requireUser, async (c) => {
+  if (isDemoUser(c.get("user")?.id)) throw new ApiError(403, "The demo account cannot create businesses. Sign up for your own free account.");
   const body = parse(z.object({
     name: z.string().trim().min(1).max(120),
     gstin: gstin.optional(),
@@ -82,6 +84,7 @@ account.get("/members", requireOrg, async (c) => {
 account.post("/members", requireOrg, async (c) => {
   const ctx = ctxOf(c);
   if (ctx.via !== "session") throw new ApiError(403, "Invite team members from the app, not with an API key");
+  if (isDemoUser(ctx.userId) || (await getOrg(ctx)).is_demo) throw new ApiError(403, "Invites are turned off for the demo.");
   const body = parse(z.object({ email: z.email(), role: z.enum(["admin", "member"]).default("member") }), await jsonBody(c));
   const { data: me } = await ctx.db.from("org_members").select("role").eq("org_id", ctx.orgId).eq("user_id", ctx.userId!).single();
   if (!me || !["owner", "admin"].includes(me.role)) throw new ApiError(403, "Only owners and admins can invite people");
@@ -102,6 +105,7 @@ account.post("/members", requireOrg, async (c) => {
 
 account.delete("/members/:userId", requireOrg, async (c) => {
   const ctx = ctxOf(c);
+  if (isDemoUser(ctx.userId)) throw new ApiError(403, "The demo account cannot change team members.");
   const { error, count } = await ctx.db.from("org_members").delete({ count: "exact" })
     .eq("org_id", ctx.orgId).eq("user_id", c.req.param("userId")).neq("role", "owner");
   dbError(error);

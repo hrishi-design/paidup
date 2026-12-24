@@ -1,5 +1,5 @@
-import { addDays, daysBetween, type ISODate } from "./dates.js";
-import type { Paise } from "./money.js";
+import { addDays, daysBetween, formatIndianDate, type ISODate } from "./dates";
+import type { Paise } from "./money";
 
 /**
  * Interest a buyer owes a micro or small supplier for late payment under the
@@ -90,7 +90,7 @@ export function msmeInterest(input: MsmeInterestInput): MsmeInterestResult {
     eligible: true,
     interestPaise,
     explanation:
-      `Payment was due by ${appointedDay} (Section 15, MSMED Act). It is ${daysLate} days late, so the buyer owes ` +
+      `Payment was due by ${formatIndianDate(appointedDay)} (Section 15, MSMED Act). It is ${daysLate} day${daysLate === 1 ? "" : "s"} late, so the buyer owes ` +
       `compound interest with monthly rests at ${annualRatePercent}% a year (3 x RBI bank rate of ${input.rbiBankRatePercent}%), ` +
       `under Section 16. Estimate only, not legal advice.`,
   };

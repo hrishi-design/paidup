@@ -1,7 +1,7 @@
-import { normHeader, parseCsv } from "./csv.js";
-import { addDays, parseIndianDate, type ISODate } from "./dates.js";
-import { validateGstin } from "./gst.js";
-import { toPaise, type Paise } from "./money.js";
+import { normHeader, parseCsv } from "./csv";
+import { addDays, parseIndianDate, type ISODate } from "./dates";
+import { validateGstin } from "./gst";
+import { toPaise, type Paise } from "./money";
 
 /**
  * Import invoices from a CSV: PaidUp's own template, or exports from Zoho Books,

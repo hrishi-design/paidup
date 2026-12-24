@@ -3,7 +3,7 @@ export const metadata = { title: "PaidUp", description: "Open-source payment fol
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body style={{ fontFamily: "system-ui, sans-serif", margin: 16 }}>{children}</body>
     </html>
   );
 }

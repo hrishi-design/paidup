@@ -1,6 +1,6 @@
-import { normHeader, parseCsv } from "./csv.js";
-import { parseIndianDate, type ISODate } from "./dates.js";
-import { toPaise, type Paise } from "./money.js";
+import { normHeader, parseCsv } from "./csv";
+import { parseIndianDate, type ISODate } from "./dates";
+import { toPaise, type Paise } from "./money";
 
 /**
  * Parse bank statement CSV exports into one normalised shape.
