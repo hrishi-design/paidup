@@ -124,6 +124,7 @@ export function EmailCodeSignIn({ onSignedIn }: { onSignedIn: () => Promise<void
       <form onSubmit={(e) => { e.preventDefault(); void run(async () => {
         const to = email.trim().toLowerCase();
         const { error } = await supabase().auth.signInWithOtp({ email: to, options: { emailRedirectTo: `${location.origin}/dashboard` } });
+        if (error && /rate limit/i.test(error.message)) throw new Error("Too many sign-in emails in the last hour. Try again later, or sign in with a password.");
         if (error) throw error;
         setSentTo(to);
       }); }}>
