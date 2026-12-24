@@ -4,7 +4,10 @@
 reminders on a schedule (English or Hindi, email or WhatsApp), matches bank credits to invoices, and tells you
 what interest the MSMED Act lets you claim. Run it yourself on Supabase, or work with it from Claude through MCP.
 
-> Status: backend, database, MCP server and the web app (dark "Night ledger" design, 3D sign-in page) are working and tested. Sign in with email and password, an email code, Google or Apple (see [docs/sign-in.md](docs/sign-in.md)).
+**Live demo: [paidup-tau.vercel.app](https://paidup-tau.vercel.app)**. Press "Open the demo" to look around a fictional
+company with 150 invoices. Nothing you do there sends real messages.
+
+> Status: backend, database, MCP server and the web app (dark "Night ledger" design, 3D sign-in page) are working and tested. Sign in with email and password, an email code or Google (see [docs/sign-in.md](docs/sign-in.md)).
 
 ## Why
 
