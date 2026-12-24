@@ -4,7 +4,7 @@
 reminders on a schedule (English or Hindi, email or WhatsApp), matches bank credits to invoices, and tells you
 what interest the MSMED Act lets you claim. Run it yourself on Supabase, or work with it from Claude through MCP.
 
-> Status: backend, database and MCP server are working and tested. The web interface is being built.
+> Status: backend, database, MCP server and a plain functional web app are working and tested. Visual design is next.
 
 ## Why
 
