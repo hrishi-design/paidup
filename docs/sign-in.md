@@ -20,8 +20,22 @@ Works as soon as the project exists. Supabase's built-in email is free but limit
 hour and, on hosted projects, only to your own team's addresses. For real users, add your own SMTP
 (Brevo's free plan sends 300 a day) under **Authentication → Emails → SMTP settings**.
 
-By default the email carries a sign-in link. To also show the 6-digit code, edit the **Magic link**
-template and add `{{ .Token }}`, for example: `Your PaidUp code is {{ .Token }}`.
+By default the email carries only a one-time link, and email security scanners (Gmail included)
+often open links automatically, which uses them up before the person can. So put the code in the
+email. In **Authentication → Emails**, set both the **Magic link** and **Confirm signup** templates to:
+
+Subject: `Your PaidUp sign-in code`
+
+```html
+<h2>Your PaidUp sign-in code</h2>
+<p style="font-size:28px;letter-spacing:6px;font-family:monospace"><strong>{{ .Token }}</strong></p>
+<p>Type this code on the PaidUp sign-in page. It works once and expires in an hour.</p>
+<p>Or <a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=email">sign in with this link</a>, in any browser.</p>
+<p>If you didn't ask to sign in, ignore this email.</p>
+```
+
+The link goes to PaidUp's `/auth/confirm` page, which waits for a click, so scanners can't use it up.
+Make sure **Authentication → URL Configuration → Site URL** is your app's address.
 
 ## Google
 
