@@ -34,19 +34,29 @@ export function customerBehaviour(history: PaidHistory[], currentMaxDaysOverdue 
     lateSum += late * w;
     if (late <= 0) onTime++;
   });
-  const avgDaysLate = wSum ? Math.round(lateSum / wSum) : 0;
-  const onTimeRate = sorted.length ? onTime / sorted.length : 0;
+  return scoreCustomer({
+    invoicesPaid: sorted.length,
+    avgDaysLate: wSum ? Math.round(lateSum / wSum) : 0,
+    onTimeRate: sorted.length ? onTime / sorted.length : 0,
+    maxDaysOverdue: currentMaxDaysOverdue,
+  });
+}
+
+/** Score from aggregate stats (as returned by the customer_overview view). */
+export function scoreCustomer(s: { invoicesPaid: number; avgDaysLate: number | null; onTimeRate: number | null; maxDaysOverdue: number }): CustomerBehaviour {
+  const avgDaysLate = s.avgDaysLate ?? 0;
+  const onTimeRate = s.onTimeRate ?? 0;
+  const isNew = s.invoicesPaid === 0 && s.maxDaysOverdue === 0;
   // Penalise lateness, reward on-time history, and weigh what is overdue right now.
-  const worstLate = Math.max(avgDaysLate, currentMaxDaysOverdue);
-  let score = sorted.length === 0 && currentMaxDaysOverdue === 0 ? 70
-    : 100 - Math.min(60, Math.max(0, worstLate) * 1.2) - (1 - onTimeRate) * 25;
-  if (currentMaxDaysOverdue > 90) score = Math.min(score, 15);
+  const worstLate = Math.max(avgDaysLate, s.maxDaysOverdue);
+  let score = isNew ? 70 : 100 - Math.min(60, Math.max(0, worstLate) * 1.2) - (s.invoicesPaid ? (1 - onTimeRate) * 25 : 10);
+  if (s.maxDaysOverdue > 90) score = Math.min(score, 15);
   score = Math.max(0, Math.min(100, Math.round(score)));
 
   const grade = score >= 85 ? "A" : score >= 70 ? "B" : score >= 50 ? "C" : score >= 30 ? "D" : "E";
-  const label = sorted.length === 0 && currentMaxDaysOverdue === 0 ? "New customer"
+  const label = isNew ? "New customer"
     : { A: "Pays on time", B: "Usually a little late", C: "Often late", D: "Chronic late payer", E: "High risk" }[grade];
-  return { invoicesPaid: sorted.length, avgDaysLate, onTimeRate: Math.round(onTimeRate * 100) / 100, score, grade, label };
+  return { invoicesPaid: s.invoicesPaid, avgDaysLate, onTimeRate: Math.round(onTimeRate * 100) / 100, score, grade, label };
 }
 
 export interface ForecastInvoice {
