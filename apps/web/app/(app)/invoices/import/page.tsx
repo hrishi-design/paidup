@@ -33,12 +33,12 @@ export default function ImportPage() {
           <p>{preview.to_create.length} new invoice(s), {preview.duplicates.length} already in PaidUp (skipped), {preview.errors.length} row error(s).</p>
           {preview.unmapped_columns?.length ? <p>Ignored columns: {preview.unmapped_columns.join(", ")}</p> : null}
           {preview.errors.length ? <ul>{preview.errors.map((e: any, n: number) => <li key={n}>Row {e.row}: {e.message}</li>)}</ul> : null}
-          <table border={1} cellPadding={4}>
+          <div className="table-wrap"><table>
             <thead><tr><th>Invoice</th><th>Customer</th><th>Date</th><th>Due</th><th>Total</th><th>Already paid</th></tr></thead>
             <tbody>{preview.to_create.slice(0, 200).map((i: any) => (
               <tr key={i.invoiceNumber}><td>{i.invoiceNumber}</td><td>{i.customerName}</td><td>{day(i.issueDate)}</td><td>{day(i.dueDate)}</td><td>{inr(i.totalPaise)}</td><td>{inr(i.amountPaidPaise)}</td></tr>
             ))}</tbody>
-          </table>
+          </table></div>
           <p><Action disabled={!preview.to_create.length} run={async () => setResult(await send(false))}>Import {preview.to_create.length} invoice(s)</Action></p>
         </>
       ) : null}

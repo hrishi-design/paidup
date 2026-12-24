@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useState } from "react";
-import { Action, ErrorText, Field, Form, Loading } from "@/components/ui";
+import { Action, ErrorText, Field, Form, Loading, Status } from "@/components/ui";
 import { api } from "@/lib/api";
 import { day, inr, rupees, todayIso, toPaise, when } from "@/lib/format";
 import { useApi } from "@/lib/use-api";
@@ -94,7 +94,7 @@ export default function InvoicePage() {
 
       <h2>Payments</h2>
       {i.payments?.length ? (
-        <table border={1} cellPadding={4}>
+        <div className="table-wrap"><table>
           <thead><tr><th>Date</th><th>Applied here</th><th>TDS</th><th>Method</th><th>Reference</th><th>Whole payment</th><th></th></tr></thead>
           <tbody>{i.payments.map((p: any, n: number) => (
             <tr key={n}>
@@ -103,17 +103,17 @@ export default function InvoicePage() {
               <td><Action confirm="Delete this payment? Every invoice it paid becomes unpaid again." run={async () => { await api(`/payments/${p.payments.id}`, { method: "DELETE" }); await refresh(); }}>Delete</Action></td>
             </tr>
           ))}</tbody>
-        </table>
+        </table></div>
       ) : <p>None yet.</p>}
 
       <h2>Reminders</h2>
       {i.reminders?.length ? (
-        <table border={1} cellPadding={4}>
+        <div className="table-wrap"><table>
           <thead><tr><th>Created for</th><th>Tone</th><th>Channel</th><th>To</th><th>Status</th><th>Sent</th></tr></thead>
           <tbody>{i.reminders.map((r: any) => (
-            <tr key={r.id}><td>{day(r.scheduled_for)}{r.step === null ? " (manual)" : ""}</td><td>{r.tone}</td><td>{r.channel}</td><td>{r.recipient}</td><td>{r.status}{r.error ? `: ${r.error}` : ""}</td><td>{when(r.sent_at)}</td></tr>
+            <tr key={r.id}><td>{day(r.scheduled_for)}{r.step === null ? " (manual)" : ""}</td><td>{r.tone}</td><td>{r.channel}</td><td>{r.recipient}</td><td><Status value={r.status} />{r.error ? <small> {r.error}</small> : null}</td><td>{when(r.sent_at)}</td></tr>
           ))}</tbody>
-        </table>
+        </table></div>
       ) : <p>None yet.</p>}
 
       <h2>History</h2>

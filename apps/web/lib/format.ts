@@ -7,3 +7,4 @@ export const toPaise = (rupees: string | number) => Math.round(Number(String(rup
 export const rupees = (paise: number | string | null | undefined) => (Number(paise ?? 0) / 100).toString();
 export const todayIso = () => new Date(Date.now() + 5.5 * 3600_000).toISOString().slice(0, 10);
 export const days = (n: number | string) => `${n} day${Number(n) === 1 ? "" : "s"}`;
+export const count = (n: number | string, word: string) => `${n} ${word}${Number(n) === 1 ? "" : "s"}`;

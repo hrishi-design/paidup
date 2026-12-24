@@ -18,7 +18,7 @@ export default function PaymentsPage() {
       <ErrorText error={error} />
       {loading && !data ? <Loading /> : data && (
         <>
-          <table border={1} cellPadding={4}>
+          <div className="table-wrap"><table>
             <thead><tr><th>Date</th><th>Customer</th><th>Amount</th><th>Method</th><th>Reference</th><th>Applied to</th><th></th></tr></thead>
             <tbody>{data.items.map((p: any) => (
               <tr key={p.id}>
@@ -31,7 +31,7 @@ export default function PaymentsPage() {
                 <td><Action confirm="Delete this payment? The invoices it paid become unpaid again." run={async () => { await api(`/payments/${p.id}`, { method: "DELETE" }); await reload(); }}>Delete</Action></td>
               </tr>
             ))}</tbody>
-          </table>
+          </table></div>
           <Pager total={data.total} offset={offset} limit={LIMIT} onChange={setOffset} />
         </>
       )}

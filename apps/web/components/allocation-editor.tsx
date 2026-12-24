@@ -39,7 +39,7 @@ export function AllocationEditor({ customerId, cashPaise, onChange }: { customer
     <>
       <p><button type="button" onClick={fillOldest} disabled={!cashPaise}>Fill oldest first</button>{" "}
         Applied {inr(applied)} of {inr(cashPaise)}{applied !== cashPaise ? " (must match the amount received)" : " ✓"}</p>
-      <table border={1} cellPadding={4}>
+      <div className="table-wrap"><table>
         <thead><tr><th>Invoice</th><th>Due</th><th>Outstanding</th><th>Cash applied (₹)</th><th>TDS deducted (₹)</th></tr></thead>
         <tbody>{rows.map((r) => (
           <tr key={r.id}>
@@ -48,7 +48,7 @@ export function AllocationEditor({ customerId, cashPaise, onChange }: { customer
             <td><input inputMode="decimal" size={8} value={r.tds} onChange={(e) => set(r.id, "tds", e.target.value)} /></td>
           </tr>
         ))}</tbody>
-      </table>
+      </table></div>
     </>
   );
 }

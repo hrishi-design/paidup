@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
-import { ErrorText, Loading, Pager } from "@/components/ui";
+import { ErrorText, Loading, Pager, Status } from "@/components/ui";
 import { downloadUrl, qs } from "@/lib/api";
 import { day, inr, days } from "@/lib/format";
 import { useApi } from "@/lib/use-api";
@@ -41,7 +41,7 @@ function InvoiceList() {
       {loading && !data ? <Loading /> : data && (
         <>
           <p>{data.total} invoice(s)</p>
-          <table border={1} cellPadding={4}>
+          <div className="table-wrap"><table>
             <thead><tr><th>Invoice</th><th>Customer</th><th>Date</th><th>Due</th><th>Total</th><th>Outstanding</th><th>Status</th><th>Overdue</th><th>Reminders</th></tr></thead>
             <tbody>
               {data.items.map((i: any) => (
@@ -52,13 +52,13 @@ function InvoiceList() {
                   <td>{day(i.due_date)}</td>
                   <td>{inr(i.total_paise)}</td>
                   <td>{inr(i.outstanding_paise)}</td>
-                  <td>{i.state === "open" ? i.payment_status : i.state}</td>
+                  <td><Status value={i.state === "open" ? i.payment_status : i.state} /></td>
                   <td>{i.days_overdue > 0 && i.state === "open" && Number(i.outstanding_paise) > 0 ? days(i.days_overdue) : "—"}</td>
                   <td>{i.reminders_sent}</td>
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
           <Pager total={data.total} offset={offset} limit={LIMIT} onChange={setOffset} />
         </>
       )}

@@ -28,17 +28,17 @@ export default function ReportsPage() {
         <>
           <p>Expected: <strong>{inr(forecast.data.expectedPaise)}</strong>. At risk (90+ days late or chronic payers): {inr(forecast.data.atRiskPaise)}.</p>
           <p><small>Based on each customer's average delay on past invoices.</small></p>
-          <table border={1} cellPadding={4}>
+          <div className="table-wrap"><table>
             <thead><tr><th>Week starting</th><th>Expected</th><th>Invoices</th></tr></thead>
             <tbody>{forecast.data.weeks.map((w: any) => <tr key={w.weekStart}><td>{day(w.weekStart)}</td><td>{inr(w.expectedPaise)}</td><td>{w.invoiceIds.length}</td></tr>)}</tbody>
-          </table>
+          </table></div>
         </>
       )}
 
       <h2>Ageing by customer</h2>
       <ErrorText error={ageing.error} />
       {ageing.loading && !ageing.data ? <Loading /> : ageing.data && (
-        <table border={1} cellPadding={4}>
+        <div className="table-wrap"><table>
           <thead><tr><th>Customer</th>{ageing.data.buckets.map((b: string) => <th key={b}>{LABELS[b] ?? b}</th>)}<th>Total</th></tr></thead>
           <tbody>
             {ageing.data.rows.map((r: any) => (
@@ -49,7 +49,7 @@ export default function ReportsPage() {
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       )}
     </>
   );

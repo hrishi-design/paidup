@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useState } from "react";
 import { CustomerForm } from "@/components/customer-form";
-import { Action, ErrorText, Loading } from "@/components/ui";
+import { Action, ErrorText, Loading, Status } from "@/components/ui";
 import { api } from "@/lib/api";
 import { day, inr, days } from "@/lib/format";
 import { useApi } from "@/lib/use-api";
@@ -61,25 +61,25 @@ export default function CustomerPage() {
       ) : null}
 
       <h2>Invoices</h2>
-      <table border={1} cellPadding={4}>
+      <div className="table-wrap"><table>
         <thead><tr><th>Invoice</th><th>Date</th><th>Due</th><th>Total</th><th>Outstanding</th><th>Status</th><th>Overdue</th><th>Reminders</th></tr></thead>
         <tbody>{c.invoices.map((i: any) => (
           <tr key={i.id}>
             <td><Link href={`/invoices/${i.id}`}>{i.invoice_number}</Link></td><td>{day(i.issue_date)}</td><td>{day(i.due_date)}</td>
-            <td>{inr(i.total_paise)}</td><td>{inr(i.outstanding_paise)}</td><td>{i.state === "open" ? i.payment_status : i.state}</td>
+            <td>{inr(i.total_paise)}</td><td>{inr(i.outstanding_paise)}</td><td><Status value={i.state === "open" ? i.payment_status : i.state} /></td>
             <td>{i.days_overdue > 0 && i.state === "open" && Number(i.outstanding_paise) > 0 ? days(i.days_overdue) : "—"}</td><td>{i.reminders_sent}</td>
           </tr>
         ))}</tbody>
-      </table>
+      </table></div>
 
       <h2>Payments</h2>
-      <table border={1} cellPadding={4}>
+      <div className="table-wrap"><table>
         <thead><tr><th>Date</th><th>Amount</th><th>Method</th><th>Reference</th><th>Invoices</th></tr></thead>
         <tbody>{c.payments.map((p: any) => (
           <tr key={p.id}><td>{day(p.received_on)}</td><td>{inr(p.amount_paise)}</td><td>{p.method}</td><td>{p.reference ?? ""}</td>
             <td>{p.payment_allocations.length}</td></tr>
         ))}</tbody>
-      </table>
+      </table></div>
     </>
   );
 }

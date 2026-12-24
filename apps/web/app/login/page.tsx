@@ -1,7 +1,11 @@
 "use client";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { Field, Form } from "@/components/ui";
+import { InvoiceTape } from "@/components/invoice-tape";
+import { Intro } from "@/components/intro";
+import { Logo } from "@/components/logo";
+import { EmailCodeSignIn, OAuthButtons, PhoneSignIn, useEnabledMethods } from "@/components/sign-in-methods";
+import { Field, Form, Tabs } from "@/components/ui";
 import { api, setCurrentOrg } from "@/lib/api";
 import { supabase } from "@/lib/supabase-browser";
 
@@ -11,6 +15,8 @@ export default function LoginPage() {
   const router = useRouter();
   const [mode, setMode] = useState<"signin" | "signup">("signin");
   const [note, setNote] = useState<string>();
+  const [method, setMethod] = useState("password");
+  const enabled = useEnabledMethods();
 
   async function afterSignIn() {
     const me = await api("/me");
@@ -26,32 +32,65 @@ export default function LoginPage() {
   }
 
   return (
-    <main>
-      <h1>PaidUp</h1>
-      <p>Get paid on time. Track who owes you, send polite reminders, match bank credits.</p>
+    <div className="auth">
+      <Intro />
+      <main className="auth-left">
+        <Logo />
+        <h1>Every invoice, <span>paid on time.</span></h1>
+        <p className="lead">PaidUp tracks who owes you, drafts polite reminders for you to approve, and matches bank credits to invoices. Open source, built for Indian businesses.</p>
 
-      <h2>{mode === "signin" ? "Sign in" : "Create an account"}</h2>
-      <Form submit={mode === "signin" ? "Sign in" : "Create account"} onSubmit={async (f) => {
-        const email = String(f.get("email")), password = String(f.get("password"));
-        if (mode === "signin") return signIn(email, password);
-        const { data, error } = await supabase().auth.signUp({ email, password, options: { emailRedirectTo: `${location.origin}/login` } });
-        if (error) throw error;
-        if (data.session) await afterSignIn();
-        else setNote("Check your email to confirm your account, then sign in.");
-      }}>
-        <Field label="Email"><input name="email" type="email" required autoComplete="email" /></Field>
-        <Field label="Password"><input name="password" type="password" required minLength={8} autoComplete={mode === "signin" ? "current-password" : "new-password"} /></Field>
-      </Form>
-      {note ? <p>{note}</p> : null}
-      <p>
-        {mode === "signin"
-          ? <button type="button" onClick={() => setMode("signup")}>New here? Create an account</button>
-          : <button type="button" onClick={() => setMode("signin")}>Have an account? Sign in</button>}
-      </p>
+        <div className="auth-card">
+          <OAuthButtons enabled={enabled} />
+          <div className="auth-or">or</div>
+          <Tabs tabs={["password", "email code", "phone"]} value={method} onChange={setMethod} />
+          {method === "phone" ? <PhoneSignIn enabled={enabled} onSignedIn={afterSignIn} /> : method === "email code" ? <EmailCodeSignIn onSignedIn={afterSignIn} /> : <>
+          <Form submit={mode === "signin" ? "Sign in" : "Create account"} onSubmit={async (f) => {
+            const email = String(f.get("email")), password = String(f.get("password"));
+            if (mode === "signin") return signIn(email, password);
+            const { data, error } = await supabase().auth.signUp({ email, password, options: { emailRedirectTo: `${location.origin}/login` } });
+            if (error) throw error;
+            if (data.session) await afterSignIn();
+            else setNote("Check your email to confirm your account, then sign in.");
+          }}>
+            <Field label="Email"><input name="email" type="email" required autoComplete="email" /></Field>
+            <Field label="Password"><input name="password" type="password" required minLength={8} autoComplete={mode === "signin" ? "current-password" : "new-password"} /></Field>
+          </Form>
+          {note ? <p className="paid" aria-live="polite">{note}</p> : null}
+          <button type="button" className="ghost" style={{ padding: "4px 0" }} onClick={() => setMode(mode === "signin" ? "signup" : "signin")}>
+            {mode === "signin" ? "New here? Create an account" : "Have an account? Sign in"}
+          </button>
+          </>}
 
-      <h2>Just looking?</h2>
-      <p>Explore a fictional company with 150 invoices. Demo mode never sends real emails or WhatsApp messages.</p>
-      <Form submit="Open the demo" onSubmit={() => signIn(DEMO.email, DEMO.password)}><></></Form>
-    </main>
+          <div className="auth-or">or just look around</div>
+          <DemoButton onOpen={() => signIn(DEMO.email, DEMO.password)} />
+          <p className="muted" style={{ fontSize: 12, marginTop: 8 }}>A fictional company with 150 invoices. The demo never sends real emails or WhatsApp messages.</p>
+        </div>
+
+        <p className="auth-foot">MIT licensed · <a href="https://github.com/hrishi-design/paidup">Source on GitHub</a></p>
+      </main>
+
+      <div className="auth-right">
+        <InvoiceTape className="tape" />
+        <div className="caption">
+          <span><b>₹42.5L</b> owed to the demo company</span>
+          <span><b>38</b> reminders drafted</span>
+          <span><b>5</b> bank credits matched for you</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function DemoButton({ onOpen }: { onOpen: () => Promise<void> }) {
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string>();
+  return (
+    <>
+      <button type="button" style={{ width: "100%", padding: 10 }} disabled={busy} onClick={async () => {
+        setBusy(true); setError(undefined);
+        try { await onOpen(); } catch (e) { setError((e as Error).message); setBusy(false); }
+      }}>{busy ? "Opening…" : "Open the demo"}</button>
+      {error ? <p role="alert">{error}</p> : null}
+    </>
   );
 }

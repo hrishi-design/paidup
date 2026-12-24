@@ -29,7 +29,7 @@ export default function CustomersPage() {
       <ErrorText error={error} />
       {loading && !data ? <Loading /> : data && (
         <>
-          <table border={1} cellPadding={4}>
+          <div className="table-wrap"><table>
             <thead><tr><th>Customer</th><th>City</th><th>Outstanding</th><th>Overdue</th><th>Oldest overdue</th><th>Pays</th><th>Grade</th></tr></thead>
             <tbody>{data.items.map((c: any) => (
               <tr key={c.id}>
@@ -42,7 +42,7 @@ export default function CustomersPage() {
                 <td>{c.behaviour.grade}</td>
               </tr>
             ))}</tbody>
-          </table>
+          </table></div>
           <Pager total={data.total} offset={offset} limit={LIMIT} onChange={setOffset} />
         </>
       )}
