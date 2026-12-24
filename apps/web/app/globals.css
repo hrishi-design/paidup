@@ -202,6 +202,7 @@ a.tile:hover { border-color: var(--line-strong); background: var(--panel-2); col
   .auth-right { order: -1; height: 46vh; border-left: 0; border-bottom: 1px solid var(--line); }
   .auth-left { padding: 28px 20px; }
   .auth-left h1 { font-size: 40px; margin-top: 0; }
+  .auth-right .caption { display: none; }
 }
 .oauth { display: flex; flex-direction: column; gap: 8px; margin-bottom: 4px; }
 .oauth button { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 10px; background: var(--panel); }

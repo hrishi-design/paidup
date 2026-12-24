@@ -76,6 +76,14 @@ customers, GSTINs, phone numbers and emails are all fictional, and demo organisa
 Optional settings in `.env.local`: SMTP details for email, `ANTHROPIC_API_KEY` for the AI features, and
 `CRON_SECRET` if your host calls the daily job instead of pg_cron.
 
+## Deploy
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fhrishi-design%2Fpaidup&root-directory=apps%2Fweb&project-name=paidup&env=NEXT_PUBLIC_SUPABASE_URL,NEXT_PUBLIC_SUPABASE_ANON_KEY,SUPABASE_SERVICE_ROLE_KEY&envDescription=Your%20Supabase%20project's%20URL%20and%20keys%20(Project%20Settings%20%E2%86%92%20API)&envLink=https%3A%2F%2Fgithub.com%2Fhrishi-design%2Fpaidup%2Fblob%2Fmain%2Fdocs%2Fdeploy.md)
+
+The button copies the repo to your GitHub, sets the root directory to `apps/web`, and asks for your
+Supabase URL and keys. Steps, and what to change in Supabase afterwards: [docs/deploy.md](docs/deploy.md).
+Sign-in methods (Google, Apple, phone, email code): [docs/sign-in.md](docs/sign-in.md).
+
 ## Tests
 
 ```bash
@@ -84,6 +92,9 @@ pnpm --filter @paidup/web test       # REST API end to end against Supabase
 pnpm --filter @paidup/mcp test       # every MCP tool through a real MCP client
 pnpm db:test                         # row-level security and SQL functions (local Supabase)
 ```
+
+GitHub Actions runs the typecheck, the core and sign-in hook tests, and a production build on every push.
+The API, MCP and database tests need a real Supabase project, so run those locally.
 
 ## Disclaimer
 

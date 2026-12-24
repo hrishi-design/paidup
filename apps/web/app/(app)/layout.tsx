@@ -5,7 +5,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Logo } from "@/components/logo";
 import { OrgContext, type Org } from "@/components/org";
 import { Loading } from "@/components/ui";
-import { api, currentOrg, setCurrentOrg } from "@/lib/api";
+import { api, ApiError, currentOrg, setCurrentOrg } from "@/lib/api";
 import { supabase } from "@/lib/supabase-browser";
 
 const NAV = [
@@ -29,7 +29,15 @@ export default function AppLayout({ children }: { children: ReactNode }) {
         const org = me.organizations.find((o: Org) => o.id === currentOrg()) ?? me.organizations[0];
         setCurrentOrg(org.id);
         setState({ email: me.user.email, orgs: me.organizations, org });
-      } catch (e) { setError((e as Error).message); }
+      } catch (e) {
+        // A saved session the server no longer accepts (expired, revoked, user reset): start over at sign-in.
+        if (e instanceof ApiError && e.status === 401) {
+          await supabase().auth.signOut({ scope: "local" });
+          setCurrentOrg(null);
+          return router.replace("/login");
+        }
+        setError((e as Error).message);
+      }
     })();
   }, [router]);
 
