@@ -52,7 +52,7 @@ export function OAuthButtons({ enabled }: { enabled: Enabled | null }) {
   );
 }
 
-/** Passwordless email: Supabase emails a 6-digit code (and a link) for free. */
+/** Passwordless email: Supabase emails a one-time code (6 to 10 digits, set in Auth settings) and a link for free. */
 export function EmailCodeSignIn({ onSignedIn }: { onSignedIn: () => Promise<void> }) {
   const [email, setEmail] = useState("");
   const [sentTo, setSentTo] = useState<string>();
