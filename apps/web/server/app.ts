@@ -7,7 +7,6 @@ import { account } from "./routes/account";
 import { bank } from "./routes/bank";
 import { customers } from "./routes/customers";
 import { dashboard } from "./routes/dashboard";
-import { hooks } from "./routes/hooks";
 import { invoices } from "./routes/invoices";
 import { payments } from "./routes/payments";
 import { reminders } from "./routes/reminders";
@@ -37,7 +36,6 @@ app.route("/", invoices);
 app.route("/", payments);
 app.route("/", reminders);
 app.route("/", bank);
-app.route("/", hooks);
 
 app.notFound((c) => c.json({ error: "Not found" }, 404));
 

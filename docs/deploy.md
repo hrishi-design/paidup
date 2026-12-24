@@ -23,7 +23,6 @@ Use the **Deploy with Vercel** button in the README, or import the repo at verce
 | `APP_URL` | Recommended | Your live address, e.g. `https://paidup.vercel.app` |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `EMAIL_FROM` | For email reminders | Your SMTP provider (Brevo's free plan works) |
 | `ANTHROPIC_API_KEY` | For AI features | console.anthropic.com |
-| `SEND_SMS_HOOK_SECRET`, `TEXTBEE_API_KEY`, `TEXTBEE_DEVICE_ID` | For phone sign-in | See docs/sign-in.md |
 
 ## 3. Point Supabase at the live app
 

@@ -4,7 +4,7 @@ import { useState } from "react";
 import { InvoiceTape } from "@/components/invoice-tape";
 import { Intro } from "@/components/intro";
 import { Logo } from "@/components/logo";
-import { EmailCodeSignIn, OAuthButtons, PhoneSignIn, useEnabledMethods } from "@/components/sign-in-methods";
+import { EmailCodeSignIn, OAuthButtons, useEnabledMethods } from "@/components/sign-in-methods";
 import { Field, Form, Tabs } from "@/components/ui";
 import { api, setCurrentOrg } from "@/lib/api";
 import { supabase } from "@/lib/supabase-browser";
@@ -42,8 +42,8 @@ export default function LoginPage() {
         <div className="auth-card">
           <OAuthButtons enabled={enabled} />
           <div className="auth-or">or</div>
-          <Tabs tabs={["password", "email code", "phone"]} value={method} onChange={setMethod} />
-          {method === "phone" ? <PhoneSignIn enabled={enabled} onSignedIn={afterSignIn} /> : method === "email code" ? <EmailCodeSignIn onSignedIn={afterSignIn} /> : <>
+          <Tabs tabs={["password", "email code"]} value={method} onChange={setMethod} />
+          {method === "email code" ? <EmailCodeSignIn onSignedIn={afterSignIn} /> : <>
           <Form submit={mode === "signin" ? "Sign in" : "Create account"} onSubmit={async (f) => {
             const email = String(f.get("email")), password = String(f.get("password"));
             if (mode === "signin") return signIn(email, password);

@@ -4,7 +4,7 @@
 reminders on a schedule (English or Hindi, email or WhatsApp), matches bank credits to invoices, and tells you
 what interest the MSMED Act lets you claim. Run it yourself on Supabase, or work with it from Claude through MCP.
 
-> Status: backend, database, MCP server and the web app (dark "Night ledger" design, 3D sign-in page) are working and tested. Sign in with email, an email code, Google, Apple or phone (see [docs/sign-in.md](docs/sign-in.md)).
+> Status: backend, database, MCP server and the web app (dark "Night ledger" design, 3D sign-in page) are working and tested. Sign in with email and password, an email code, Google or Apple (see [docs/sign-in.md](docs/sign-in.md)).
 
 ## Why
 
@@ -82,7 +82,7 @@ Optional settings in `.env.local`: SMTP details for email, `ANTHROPIC_API_KEY` f
 
 The button copies the repo to your GitHub, sets the root directory to `apps/web`, and asks for your
 Supabase URL and keys. Steps, and what to change in Supabase afterwards: [docs/deploy.md](docs/deploy.md).
-Sign-in methods (Google, Apple, phone, email code): [docs/sign-in.md](docs/sign-in.md).
+Sign-in methods (Google, Apple, email code): [docs/sign-in.md](docs/sign-in.md).
 
 ## Tests
 
@@ -93,7 +93,7 @@ pnpm --filter @paidup/mcp test       # every MCP tool through a real MCP client
 pnpm db:test                         # row-level security and SQL functions (local Supabase)
 ```
 
-GitHub Actions runs the typecheck, the core and sign-in hook tests, and a production build on every push.
+GitHub Actions runs the typecheck, the core tests and a production build on every push.
 The API, MCP and database tests need a real Supabase project, so run those locally.
 
 ## Disclaimer

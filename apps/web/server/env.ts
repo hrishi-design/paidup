@@ -21,13 +21,6 @@ export const env = {
     enabled: Boolean(process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_AUTH_TOKEN || process.env.ANTHROPIC_PROFILE),
     model: process.env.PAIDUP_AI_MODEL ?? "claude-opus-5-6",
   },
-  /** Free phone sign-in: Supabase calls our Send SMS hook, and we text the code through an Android phone running textbee. */
-  sms: {
-    hookSecret: process.env.SEND_SMS_HOOK_SECRET ?? "",
-    textbeeUrl: process.env.TEXTBEE_API_URL ?? "https://api.textbee.dev/api/v1",
-    textbeeKey: process.env.TEXTBEE_API_KEY ?? "",
-    textbeeDevice: process.env.TEXTBEE_DEVICE_ID ?? "",
-  },
   smtp: {
     host: process.env.SMTP_HOST ?? "",
     port: Number(process.env.SMTP_PORT ?? 587),

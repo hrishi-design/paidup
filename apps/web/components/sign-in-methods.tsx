@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase-browser";
 
 /** Which sign-in methods are switched on in this Supabase project (public endpoint, anon key). */
-type Enabled = { google: boolean; apple: boolean; phone: boolean };
+type Enabled = { google: boolean; apple: boolean };
 
 export function useEnabledMethods() {
   const [enabled, setEnabled] = useState<Enabled | null>(null);
@@ -11,8 +11,8 @@ export function useEnabledMethods() {
     const url = process.env.NEXT_PUBLIC_SUPABASE_URL!;
     fetch(`${url}/auth/v1/settings`, { headers: { apikey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY! } })
       .then((r) => r.json())
-      .then((s) => setEnabled({ google: !!s.external?.google, apple: !!s.external?.apple, phone: !!s.external?.phone }))
-      .catch(() => setEnabled({ google: false, apple: false, phone: false }));
+      .then((s) => setEnabled({ google: !!s.external?.google, apple: !!s.external?.apple }))
+      .catch(() => setEnabled({ google: false, apple: false }));
   }, []);
   return enabled;
 }
@@ -49,60 +49,6 @@ export function OAuthButtons({ enabled }: { enabled: Enabled | null }) {
       <button type="button" onClick={() => go("apple", "Apple")} disabled={!!busy}><AppleIcon />{busy === "apple" ? "Opening Apple…" : "Continue with Apple"}</button>
       {error ? <p role="alert" style={{ fontSize: 12, margin: 0 }}>{error}</p> : null}
     </div>
-  );
-}
-
-/** Indian numbers by default: 10 digits become +91XXXXXXXXXX. */
-function normalisePhone(raw: string) {
-  const digits = raw.replace(/[^\d+]/g, "");
-  if (digits.startsWith("+")) return digits;
-  const d = digits.replace(/^0+/, "");
-  return d.length === 10 ? `+91${d}` : `+${d}`;
-}
-
-export function PhoneSignIn({ enabled, onSignedIn }: { enabled: Enabled | null; onSignedIn: () => Promise<void> }) {
-  const [phone, setPhone] = useState("");
-  const [sentTo, setSentTo] = useState<string>();
-  const [code, setCode] = useState("");
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string>();
-
-  async function run(fn: () => Promise<void>) {
-    setBusy(true); setError(undefined);
-    try { await fn(); } catch (e) { setError((e as Error).message); } finally { setBusy(false); }
-  }
-
-  if (!sentTo) {
-    return (
-      <form onSubmit={(e) => { e.preventDefault(); void run(async () => {
-        if (enabled && !enabled.phone) throw new Error(NOT_ON("Phone"));
-        const to = normalisePhone(phone);
-        if (!/^\+\d{10,15}$/.test(to)) throw new Error("Enter a mobile number, like 98765 43210.");
-        const { error } = await supabase().auth.signInWithOtp({ phone: to });
-        if (error) throw error;
-        setSentTo(to);
-      }); }}>
-        <label className="field"><span>Mobile number</span>
-          <span className="phone-input"><span className="cc">+91</span><input name="phone" type="tel" inputMode="tel" autoComplete="tel-national" placeholder="98765 43210" required value={phone} onChange={(e) => setPhone(e.target.value)} /></span>
-        </label>
-        <div className="row" style={{ marginTop: 6 }}><button type="submit" disabled={busy}>{busy ? "Sending…" : "Send code"}</button></div>
-        {error ? <p role="alert">{error}</p> : null}
-      </form>
-    );
-  }
-  return (
-    <form onSubmit={(e) => { e.preventDefault(); void run(async () => {
-      const { error } = await supabase().auth.verifyOtp({ phone: sentTo, token: code.trim(), type: "sms" });
-      if (error) throw error;
-      await onSignedIn();
-    }); }}>
-      <label className="field"><span>Code sent to {sentTo}</span>
-        <input name="code" inputMode="numeric" autoComplete="one-time-code" pattern="\d{4,8}" maxLength={8} required value={code} onChange={(e) => setCode(e.target.value)} className="mono" style={{ letterSpacing: "0.4em", fontSize: 18 }} />
-      </label>
-      <div className="row" style={{ marginTop: 6 }}><button type="submit" disabled={busy}>{busy ? "Checking…" : "Verify and sign in"}</button></div>
-      <button type="button" className="ghost" style={{ padding: "4px 0" }} onClick={() => { setSentTo(undefined); setCode(""); }}>Use a different number</button>
-      {error ? <p role="alert">{error}</p> : null}
-    </form>
   );
 }
 

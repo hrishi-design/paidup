@@ -206,9 +206,6 @@ a.tile:hover { border-color: var(--line-strong); background: var(--panel-2); col
 }
 .oauth { display: flex; flex-direction: column; gap: 8px; margin-bottom: 4px; }
 .oauth button { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 10px; background: var(--panel); }
-.phone-input { display: flex; align-items: stretch; }
-.phone-input .cc { display: flex; align-items: center; padding: 0 10px; border: 1px solid var(--line-strong); border-right: 0; border-radius: 8px 0 0 8px; background: var(--panel); color: var(--muted); font-size: 13px; }
-.phone-input input { border-radius: 0 8px 8px 0 !important; flex: 1; }
 .auth-card .tabs { width: 100%; margin-bottom: 14px; }
 .auth-card .tabs button { flex: 1; }
 

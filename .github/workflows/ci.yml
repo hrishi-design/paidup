@@ -37,7 +37,5 @@ jobs:
         run: pnpm typecheck
       - name: Core logic tests (GST, MSME interest, matching, reminders…)
         run: pnpm --filter @paidup/core test
-      - name: SMS sign-in hook tests
-        run: pnpm --filter @paidup/web exec vitest run test/hooks.test.ts
       - name: Build the web app
         run: pnpm --filter @paidup/web build
