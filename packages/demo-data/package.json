@@ -1,0 +1,15 @@
+{
+  "name": "@paidup/demo-data",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Generates PaidUp's demo dataset: a fictional Indian MSME with customers, invoices, payments, reminders and bank statements.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "generate": "tsx src/generate.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@paidup/core": "workspace:*"
+  }
+}

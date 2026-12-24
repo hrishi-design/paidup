@@ -1,0 +1,16 @@
+{
+  "name": "@paidup/db-tests",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Integration tests for PaidUp's Postgres schema, RLS and functions. Needs `supabase start` + `supabase db reset`.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/pg": "^8.23.1",
+    "pg": "^8.23.1"
+  }
+}

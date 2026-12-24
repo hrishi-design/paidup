@@ -1,0 +1,227 @@
+{
+  "note": "Answer key for the demo statements. 'expected: null' means the credit should NOT be matched to any invoice.",
+  "anchor_date": "2026-12-24",
+  "seeded": [
+    {
+      "date": "2026-12-15",
+      "narration": "NEFT CR-HDFC0643354-INDUS HARDWARE STORES",
+      "amount_paise": 11210000,
+      "expected": {
+        "customer": "Indus Hardware Stores",
+        "invoices": [
+          {
+            "number": "KP/26-27/0092",
+            "amount_paise": 11210000,
+            "tds_paise": 0
+          }
+        ],
+        "kind": "exact"
+      }
+    },
+    {
+      "date": "2026-12-16",
+      "narration": "RTGS CR-SBINR59113635814-NEELKANTH PHARMA DISTRIBUTORS",
+      "amount_paise": 20137600,
+      "expected": {
+        "customer": "Neelkanth Pharma Distributors",
+        "invoices": [
+          {
+            "number": "KP/26-27/0096",
+            "amount_paise": 20137600,
+            "tds_paise": 347200
+          }
+        ],
+        "kind": "tds"
+      }
+    },
+    {
+      "date": "2026-12-17",
+      "narration": "NEFT CR-HDFC0048856-GODAVARI BOTTLING CO",
+      "amount_paise": 42822200,
+      "expected": {
+        "customer": "Godavari Bottling Co",
+        "invoices": [
+          {
+            "number": "KP/26-27/0103",
+            "amount_paise": 22384600,
+            "tds_paise": 0
+          },
+          {
+            "number": "KP/26-27/0129",
+            "amount_paise": 20437600,
+            "tds_paise": 0
+          }
+        ],
+        "kind": "combined"
+      }
+    },
+    {
+      "date": "2026-12-18",
+      "narration": "UPI/CR/655504862279/INDUS HARDWARE S/SBIN/indus@oksbin",
+      "amount_paise": 2500000,
+      "expected": {
+        "customer": "Indus Hardware Stores",
+        "invoices": [
+          {
+            "number": "KP/26-27/0119",
+            "amount_paise": 2500000,
+            "tds_paise": 0
+          }
+        ],
+        "kind": "partial"
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "narration": "INT.PD:01-10-2026 TO 31-12-2026:SAVINGS",
+      "amount_paise": 184200,
+      "expected": null
+    }
+  ],
+  "hdfc": [
+    {
+      "date": "2026-12-20",
+      "narration": "UPI/CR/480243698278/BRAHMAPUTRA TEA/HDFC/brahmaputra@okhdfc",
+      "amount_paise": 19942000,
+      "expected": {
+        "customer": "Brahmaputra Tea Co",
+        "invoices": [
+          {
+            "number": "KP/26-27/0132",
+            "amount_paise": 19942000,
+            "tds_paise": 0
+          }
+        ],
+        "kind": "exact"
+      }
+    },
+    {
+      "date": "2026-12-20",
+      "narration": "NEFT CR-HDFC0391992-NEELKANTH PHARMA DISTRIB",
+      "amount_paise": 24835600,
+      "expected": {
+        "customer": "Neelkanth Pharma Distributors",
+        "invoices": [
+          {
+            "number": "KP/26-27/0124",
+            "amount_paise": 24835600,
+            "tds_paise": 428200
+          }
+        ],
+        "kind": "tds"
+      }
+    },
+    {
+      "date": "2026-12-21",
+      "narration": "NEFT CR-ICIC0645924-GANGA ORGANICS PVT LTD-INV 0136",
+      "amount_paise": 10891400,
+      "expected": {
+        "customer": "Ganga Organics Pvt Ltd",
+        "invoices": [
+          {
+            "number": "KP/26-27/0136",
+            "amount_paise": 10891400,
+            "tds_paise": 0
+          }
+        ],
+        "kind": "invoice-number"
+      }
+    },
+    {
+      "date": "2026-12-23",
+      "narration": "UPI/CR/597917888963/SHREE GANESH TRA/PUNB/shree@okpunb",
+      "amount_paise": 3000000,
+      "expected": {
+        "customer": "Shree Ganesh Traders",
+        "invoices": [
+          {
+            "number": "KP/26-27/0141",
+            "amount_paise": 3000000,
+            "tds_paise": 0
+          }
+        ],
+        "kind": "partial"
+      }
+    },
+    {
+      "date": "2026-12-22",
+      "narration": "NEFT CR-YESB0000001-RANDOM ENTERPRISES-ADVANCE",
+      "amount_paise": 1500000,
+      "expected": null
+    }
+  ],
+  "icici": [
+    {
+      "date": "2026-12-19",
+      "narration": "NEFT CR-SBIN0279609-HIMALAYAN NATURALS",
+      "amount_paise": 3504600,
+      "expected": {
+        "customer": "Himalayan Naturals",
+        "invoices": [
+          {
+            "number": "KP/26-27/0138",
+            "amount_paise": 3504600,
+            "tds_paise": 0
+          }
+        ],
+        "kind": "exact"
+      }
+    },
+    {
+      "date": "2026-12-21",
+      "narration": "RTGS CR-ICICR53056134819-KALINGA AGRO EXPORTS",
+      "amount_paise": 25669800,
+      "expected": {
+        "customer": "Kalinga Agro Exports",
+        "invoices": [
+          {
+            "number": "KP/26-27/0105",
+            "amount_paise": 25669800,
+            "tds_paise": 219400
+          }
+        ],
+        "kind": "tds"
+      }
+    },
+    {
+      "date": "2026-12-22",
+      "narration": "CMS/REFUND/GST PORTAL/REF 2026",
+      "amount_paise": 120000,
+      "expected": null
+    }
+  ],
+  "sbi": [
+    {
+      "date": "2026-12-18",
+      "narration": "NEFT CR-ICIC0508518-INDUS HARDWARE STORES",
+      "amount_paise": 10372200,
+      "expected": {
+        "customer": "Indus Hardware Stores",
+        "invoices": [
+          {
+            "number": "KP/26-27/0143",
+            "amount_paise": 10372200,
+            "tds_paise": 0
+          }
+        ],
+        "kind": "exact"
+      }
+    },
+    {
+      "date": "2026-12-22",
+      "narration": "IMPS-225791480780-RAJDHANI KITCHENWA-XXXXXXXX9595",
+      "amount_paise": 6855800,
+      "expected": {
+        "customer": "Rajdhani Kitchenware",
+        "invoices": [
+          {
+            "number": "KP/26-27/0147",
+            "amount_paise": 6855800,
+            "tds_paise": 0
+          }
+        ],
+        "kind": "exact"
+      }
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+invoice_number,customer_name,customer_gstin,customer_email,customer_phone,issue_date,due_date,taxable_value,total,amount_paid
+INV-0001,Example Customer Pvt Ltd,,accounts@example.com,+91 98765 43210,2026-12-01,2026-12-31,100000,118000,0

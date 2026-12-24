@@ -1,0 +1,23 @@
+{
+  "name": "paidup",
+  "private": true,
+  "description": "Open-source AI agent that chases unpaid invoices for Indian startups and MSMEs.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "pnpm -r --if-present test",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "demo:generate": "pnpm --filter @paidup/demo-data generate",
+    "db:test": "pnpm --filter @paidup/db-tests test",
+    "dev": "pnpm --filter @paidup/web dev"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}
