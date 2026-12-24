@@ -1,0 +1,26 @@
+{
+  "name": "@paidup/mcp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MCP server for PaidUp: ask Claude who owes you, draft and send payment reminders, record payments and match bank credits.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "paidup-mcp": "./src/index.ts"
+  },
+  "scripts": {
+    "start": "tsx src/index.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "demo-key": "tsx scripts/demo-key.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "@paidup/core": "workspace:*",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@paidup/web": "workspace:*",
+    "@supabase/supabase-js": "^2.121.0"
+  }
+}

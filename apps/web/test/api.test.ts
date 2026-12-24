@@ -4,6 +4,7 @@
  * fresh organisation created here, so the demo organisation stays mostly intact.
  */
 import { readFileSync } from "node:fs";
+import { connect } from "node:net";
 import { createClient } from "@supabase/supabase-js";
 import { beforeAll, describe, expect, it } from "vitest";
 import { app } from "../server/app";
@@ -12,6 +13,17 @@ const root = new URL("../../../", import.meta.url);
 const fixture = (p: string) => readFileSync(new URL(p, root), "utf8");
 
 let token = "";
+
+/** Is the SMTP server from apps/web/.env.local accepting connections? */
+function smtpReachable(): Promise<boolean> {
+  return new Promise((resolve) => {
+    const sock = connect({ host: process.env.SMTP_HOST || "127.0.0.1", port: Number(process.env.SMTP_PORT || 587) });
+    const done = (ok: boolean) => { sock.destroy(); resolve(ok); };
+    sock.setTimeout(1500, () => done(false));
+    sock.once("connect", () => done(true));
+    sock.once("error", () => done(false));
+  });
+}
 let testOrg = "";
 
 async function call(method: string, path: string, opts: { body?: unknown; auth?: string | null; org?: string; headers?: Record<string, string> } = {}) {
@@ -259,15 +271,25 @@ describe("a real (non-demo) organisation", () => {
     expect(r.status).toBe(400);
   });
 
-  it("sends a real email reminder through SMTP (local Mailpit)", async () => {
+  it("sends an email reminder over SMTP, or fails cleanly when no mail server is reachable", async () => {
     const d = await call("POST", `/invoices/${invoiceId}/remind`, { org: testOrg, body: { channel: "email" } });
     expect(d.status).toBe(201);
-    expect(d.data.tone).toBe("final"); // 23 days overdue
+    expect(d.data.tone).toBe("final"); // well over 15 days overdue
     expect(d.data.body).toContain("TT/001");
     const sent = await call("POST", `/reminders/${d.data.id}/approve`, { org: testOrg });
-    expect(sent.data).toMatchObject({ status: "sent" });
-    const mail = await fetch("http://127.0.0.1:54324/api/v1/search?query=" + encodeURIComponent("to:accounts@acme.example")).then((r) => r.json());
-    expect(mail.messages_count ?? mail.total).toBeGreaterThan(0);
+    if (await smtpReachable()) {
+      // Local Mailpit (supabase start) catches the mail.
+      expect(sent.data).toMatchObject({ status: "sent" });
+      const mail = await fetch("http://127.0.0.1:54324/api/v1/search?query=" + encodeURIComponent("to:accounts@acme.example")).then((r) => r.json());
+      expect(mail.messages_count ?? mail.total).toBeGreaterThan(0);
+    } else {
+      // No mail server: the reminder is marked failed with the reason, never reported as sent.
+      expect(sent.status).toBe(502);
+      expect(sent.data.status).toBe("failed");
+      expect(sent.data.error).toBeTruthy();
+      const r = (await call("GET", `/reminders?status=failed&invoice_id=${invoiceId}`, { org: testOrg })).data.items;
+      expect(r.some((x: any) => x.id === d.data.id)).toBe(true);
+    }
   });
 
   it("WhatsApp reminders return a click-to-chat link", async () => {

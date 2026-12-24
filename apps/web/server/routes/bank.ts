@@ -56,8 +56,15 @@ bank.get("/bank/transactions", async (c) => {
     .eq("org_id", ctx.orgId);
   if (status === "pending") q = q.in("status", ["unmatched", "suggested"]);
   else if (status !== "all") q = q.eq("status", status);
-  const { data, error, count } = await q.order("txn_date", { ascending: false }).range(from, to);
+  let { data, error, count } = await q.order("txn_date", { ascending: false }).range(from, to);
   dbError(error);
+  // Credits that never went through matching (suggestions null): compute once, then re-read.
+  const fresh = (data ?? []).filter((t) => t.suggestions === null && t.status === "unmatched").map((t) => t.id);
+  if (fresh.length) {
+    await refreshSuggestions(ctx, fresh);
+    ({ data, error, count } = await q);
+    dbError(error);
+  }
   return c.json({ total: count, items: data });
 });
 
@@ -77,7 +84,7 @@ bank.post("/bank/transactions/:id/confirm", async (c) => {
   let customerId: string;
   let allocations: z.infer<typeof Allocation>[];
   if ("suggestion" in body) {
-    const s = (txn.suggestions as MatchSuggestion[])[body.suggestion];
+    const s = ((txn.suggestions ?? []) as MatchSuggestion[])[body.suggestion];
     if (!s) throw badRequest("No suggestion at that index. Call POST /bank/rematch to refresh suggestions.");
     customerId = s.customerId;
     allocations = s.allocations.map((a) => ({ invoice_id: a.invoiceId, amount_paise: a.amountPaise, tds_paise: a.tdsPaise }));
